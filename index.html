@@ -1,0 +1,1083 @@
+<!DOCTYPE html>
+<html lang="so">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BULSHO GYM Management</title>
+
+    <!-- Tailwind CSS via CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            50: '#f0fdf4',
+                            100: '#dcfce7',
+                            500: '#22c55e',
+                            600: '#16a34a',
+                            900: '#14532d',
+                        },
+                        dark: {
+                            900: '#0f172a',
+                            800: '#1e293b',
+                            700: '#334155'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Custom Styles -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<!-- Login Page -->
+<div id="login-page"
+    class="fixed inset-0 z-[100] flex items-center justify-center bg-gray-100 dark:bg-dark-900 overflow-hidden">
+    <div
+        class="w-full max-w-md p-8 bg-white dark:bg-dark-800 rounded-2xl shadow-2xl transition-all duration-500 transform scale-100">
+        <div class="text-center mb-10">
+            <div
+                class="inline-flex items-center justify-center w-20 h-20 bg-brand-50 dark:bg-brand-900/20 rounded-full mb-4">
+                <i class="fa-solid fa-dumbbell text-4xl text-brand-600"></i>
+            </div>
+            <h2 class="text-3xl font-extrabold text-gray-900 dark:text-white">BULSHO GYM</h2>
+            <p class="text-gray-500 dark:text-gray-400 mt-2">Fadlan gal xogtaada si aad u bilowdo</p>
+        </div>
+
+        <form id="login-form" class="space-y-6">
+            <div>
+                <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Email-ka</label>
+                <div class="relative">
+                    <span class="absolute inset-y-0 left-0 pl-3 flex items-center text-gray-400">
+                        <i class="fa-solid fa-envelope"></i>
+                    </span>
+                    <input type="email" id="login-email"
+                        class="block w-full pl-10 pr-3 py-3 border border-gray-300 dark:border-dark-600 rounded-xl leading-5 bg-white dark:bg-dark-700 text-gray-900 dark:text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-brand-500 sm:text-sm"
+                        placeholder="magaca@tusaale.com" required>
+                </div>
+            </div>
+
+            <div>
+                <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Password-ka</label>
+                <div class="relative">
+                    <span class="absolute inset-y-0 left-0 pl-3 flex items-center text-gray-400">
+                        <i class="fa-solid fa-lock"></i>
+                    </span>
+                    <input type="password" id="login-password"
+                        class="block w-full pl-10 pr-3 py-3 border border-gray-300 dark:border-dark-600 rounded-xl leading-5 bg-white dark:bg-dark-700 text-gray-900 dark:text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-brand-500 sm:text-sm"
+                        placeholder="••••••••" required>
+                </div>
+            </div>
+
+            <div id="login-error"
+                class="hidden text-red-500 text-sm text-center font-medium bg-red-50 dark:bg-red-900/20 p-3 rounded-lg">
+                Cilad ayaa dhacday! Fadlan iska hubi emailka iyo password-ka.
+            </div>
+
+            <button type="submit" id="login-btn"
+                class="w-full flex justify-center py-3 px-4 border border-transparent rounded-xl shadow-sm text-sm font-bold text-white bg-brand-600 hover:bg-brand-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-brand-500 transition-all duration-200">
+                Gali System-ka
+            </button>
+        </form>
+
+        <div class="mt-8 text-center text-xs text-gray-500 dark:text-gray-400">
+            &copy; 2026 BULSHO GYM Management System. All rights reserved.
+        </div>
+    </div>
+</div>
+
+<!-- App Layout -->
+<div class="flex h-screen overflow-hidden hidden" id="app-layout">
+
+    <!-- Mobile Sidebar Backdrop -->
+    <div id="sidebar-backdrop" class="fixed inset-0 z-30 bg-gray-900 bg-opacity-50 hidden lg:hidden"></div>
+
+    <!-- Sidebar -->
+    <aside
+        class="fixed inset-y-0 left-0 z-40 w-64 bg-white dark:bg-dark-800 shadow-lg transform -translate-x-full transition-transform duration-300 lg:relative lg:translate-x-0 flex flex-col"
+        id="sidebar">
+        <div class="h-16 flex items-center px-6 border-b dark:border-dark-700">
+            <i class="fa-solid fa-dumbbell text-brand-500 text-2xl mr-3"></i>
+            <h1 class="font-bold text-xl tracking-wider">BULSHO <span class="text-brand-500">GYM</span></h1>
+        </div>
+
+        <nav class="flex-1 overflow-y-auto py-4">
+            <ul class="space-y-1">
+                <li>
+                    <a href="#" onclick="showPage('dashboard')"
+                        class="nav-link active flex items-center px-6 py-3 text-gray-700 dark:text-gray-300 hover:bg-brand-50 dark:hover:bg-dark-700 hover:text-brand-600 border-l-4 border-transparent">
+                        <i class="fa-solid fa-chart-pie w-6"></i>
+                        <span class="mx-2">Dashboard</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#" onclick="showPage('members')"
+                        class="nav-link flex items-center px-6 py-3 text-gray-700 dark:text-gray-300 hover:bg-brand-50 dark:hover:bg-dark-700 hover:text-brand-600 border-l-4 border-transparent">
+                        <i class="fa-solid fa-users w-6"></i>
+                        <span class="mx-2">Macaamiisha (Members)</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#" onclick="showPage('billing')"
+                        class="nav-link flex items-center px-6 py-3 text-gray-700 dark:text-gray-300 hover:bg-brand-50 dark:hover:bg-dark-700 hover:text-brand-600 border-l-4 border-transparent">
+                        <i class="fa-solid fa-file-invoice-dollar w-6"></i>
+                        <span class="mx-2">Maaliyadda & Lacagaha</span>
+                    </a>
+                </li>
+                <li id="menu-reports">
+                    <a href="#" onclick="showPage('reports')"
+                        class="nav-link flex items-center px-6 py-3 text-gray-700 dark:text-gray-300 hover:bg-brand-50 dark:hover:bg-dark-700 hover:text-brand-600 border-l-4 border-transparent">
+                        <i class="fa-solid fa-chart-line w-6"></i>
+                        <span class="mx-2">Warbixinnada (Reports)</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#" onclick="showPage('staff')"
+                        class="nav-link flex items-center px-6 py-3 text-gray-700 dark:text-gray-300 hover:bg-brand-50 dark:hover:bg-dark-700 hover:text-brand-600 border-l-4 border-transparent">
+                        <i class="fa-solid fa-user-tie w-6"></i>
+                        <span class="mx-2">Shaqaalaha & Tababarayaal</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#" onclick="showPage('inventory')"
+                        class="nav-link flex items-center px-6 py-3 text-gray-700 dark:text-gray-300 hover:bg-brand-50 dark:hover:bg-dark-700 hover:text-brand-600 border-l-4 border-transparent">
+                        <i class="fa-solid fa-store w-6"></i>
+                        <span class="mx-2">Dukaanka (Inventory)</span>
+                    </a>
+                </li>
+                <li id="menu-users" class="hidden">
+                    <a href="#" onclick="showPage('users')"
+                        class="nav-link flex items-center px-6 py-3 text-gray-700 dark:text-gray-300 hover:bg-brand-50 dark:hover:bg-dark-700 hover:text-brand-600 border-l-4 border-transparent">
+                        <i class="fa-solid fa-user-shield w-6"></i>
+                        <span class="mx-2">User Management</span>
+                    </a>
+                </li>
+            </ul>
+        </nav>
+
+        <div class="p-4 border-t dark:border-dark-700">
+            <button onclick="toggleTheme()"
+                class="w-full flex items-center justify-center px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-md shadow-sm text-sm font-medium text-gray-700 dark:text-gray-300 bg-white dark:bg-dark-700 hover:bg-gray-50 dark:hover:bg-dark-600">
+                <i class="fa-solid fa-moon mr-2" id="theme-icon"></i>
+                <span id="theme-text">Dark Mode</span>
+            </button>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="flex-1 flex flex-col relative">
+
+        <!-- Top Header -->
+        <header class="h-16 bg-white dark:bg-dark-800 shadow-sm flex items-center justify-between px-4 md:px-8 z-10">
+            <button id="mobile-menu-btn"
+                class="md:hidden text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-white">
+                <i class="fa-solid fa-bars text-xl"></i>
+            </button>
+
+            <div class="flex-1 flex justify-end items-center space-x-4">
+                <div class="relative">
+                    <button
+                        class="text-gray-500 hover:text-brand-600 dark:text-gray-400 dark:hover:text-white relative">
+                        <i class="fa-regular fa-bell text-xl"></i>
+                        <span class="absolute top-0 right-0 -mt-1 -mr-1 flex h-3 w-3">
+                            <span
+                                class="animate-ping absolute inline-flex h-full w-full rounded-full bg-red-400 opacity-75"></span>
+                            <span class="relative inline-flex rounded-full h-3 w-3 bg-red-500"></span>
+                        </span>
+                    </button>
+                </div>
+
+                <div class="flex items-center space-x-2">
+                    <img id="user-avatar" class="h-8 w-8 rounded-full object-cover border-2 border-brand-500"
+                        src="https://ui-avatars.com/api/?name=User&background=22c55e&color=fff" alt="Profile">
+                    <div class="flex flex-col">
+                        <span id="user-name" class="font-medium text-sm hidden md:block leading-none">User</span>
+                        <span id="user-role-label" class="text-[10px] text-gray-500 hidden md:block">Role</span>
+                    </div>
+                    <button onclick="logout()" class="ml-4 text-gray-400 hover:text-red-500 transition-colors"
+                        title="Ka bax">
+                        <i class="fa-solid fa-right-from-bracket"></i>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Page Content Area -->
+        <div class="flex-1 overflow-auto p-4 md:p-8" id="app-content">
+
+            <!-- Dashboard Page -->
+            <div id="page-dashboard" class="page-section active">
+                <h2 class="text-2xl font-bold mb-6">Xogta Guud (Dashboard)</h2>
+
+                <!-- Stats Cards -->
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+                    <div
+                        class="bg-white dark:bg-dark-800 rounded-xl shadow-sm p-6 border border-gray-100 dark:border-dark-700 flex items-center justify-between hover:shadow-md transition-shadow">
+                        <div>
+                            <p class="text-sm text-gray-500 dark:text-gray-400 font-medium">Macaamiisha Firfircoon</p>
+                            <h3 id="dash-active" class="text-3xl font-bold mt-1 text-gray-800 dark:text-white">0</h3>
+                        </div>
+                        <div
+                            class="h-12 w-12 rounded-full bg-green-100 dark:bg-green-900/30 flex items-center justify-center text-green-600 dark:text-green-400">
+                            <i class="fa-solid fa-user-check text-xl"></i>
+                        </div>
+                    </div>
+
+                    <div
+                        class="bg-white dark:bg-dark-800 rounded-xl shadow-sm p-6 border border-gray-100 dark:border-dark-700 flex items-center justify-between hover:shadow-md transition-shadow">
+                        <div>
+                            <p class="text-sm text-gray-500 dark:text-gray-400 font-medium">Kuwa Dhacay</p>
+                            <h3 id="dash-expired" class="text-3xl font-bold mt-1 text-gray-800 dark:text-white">0</h3>
+                        </div>
+                        <div
+                            class="h-12 w-12 rounded-full bg-red-100 dark:bg-red-900/30 flex items-center justify-center text-red-600 dark:text-red-400">
+                            <i class="fa-solid fa-user-xmark text-xl"></i>
+                        </div>
+                    </div>
+
+                    <div
+                        class="bg-white dark:bg-dark-800 rounded-xl shadow-sm p-6 border border-gray-100 dark:border-dark-700 flex items-center justify-between hover:shadow-md transition-shadow">
+                        <div>
+                            <p class="text-sm text-gray-500 dark:text-gray-400 font-medium">Dakhliga Bishan</p>
+                            <h3 id="dash-revenue" class="text-3xl font-bold mt-1 text-gray-800 dark:text-white">$0</h3>
+                        </div>
+                        <div
+                            class="h-12 w-12 rounded-full bg-blue-100 dark:bg-blue-900/30 flex items-center justify-center text-blue-600 dark:text-blue-400">
+                            <i class="fa-solid fa-money-bill-wave text-xl"></i>
+                        </div>
+                    </div>
+
+                    <div
+                        class="bg-white dark:bg-dark-800 rounded-xl shadow-sm p-6 border border-gray-100 dark:border-dark-700 flex items-center justify-between hover:shadow-md transition-shadow">
+                        <div>
+                            <p class="text-sm text-gray-500 dark:text-gray-400 font-medium">Lacagaha Dhiman</p>
+                            <h3 id="dash-arrears" class="text-3xl font-bold mt-1 text-gray-800 dark:text-white">$0</h3>
+                        </div>
+                        <div
+                            class="h-12 w-12 rounded-full bg-yellow-100 dark:bg-yellow-900/30 flex items-center justify-center text-yellow-600 dark:text-yellow-400">
+                            <i class="fa-solid fa-file-invoice text-xl"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Alerts & Recent -->
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                    <!-- Expiry Alerts -->
+                    <div
+                        class="bg-white dark:bg-dark-800 rounded-xl shadow-sm border border-gray-100 dark:border-dark-700 overflow-hidden">
+                        <div class="px-6 py-4 border-b dark:border-dark-700 flex justify-between items-center">
+                            <h3 class="font-bold text-lg">Ogeysiisyada (3 Casho ka dhiman)</h3>
+                            <span
+                                class="bg-red-100 text-red-800 text-xs font-semibold px-2.5 py-0.5 rounded dark:bg-red-900 dark:text-red-300">New</span>
+                        </div>
+                        <div class="p-0">
+                            <ul class="divide-y divide-gray-100 dark:divide-dark-700" id="expiry-list">
+                                <!-- Populated by JS -->
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Recent Activity -->
+                    <div
+                        class="bg-white dark:bg-dark-800 rounded-xl shadow-sm border border-gray-100 dark:border-dark-700 overflow-hidden">
+                        <div class="px-6 py-4 border-b dark:border-dark-700">
+                            <h3 class="font-bold text-lg">Dhaqdhaqaaqii U Dambeeyay</h3>
+                        </div>
+                        <div class="p-6">
+                            <div class="relative border-l border-gray-200 dark:border-gray-700 ml-3"
+                                id="recent-activity-list">
+                                <!-- Populated by JS -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Members Page -->
+            <div id="page-members" class="page-section hidden">
+                <div class="flex justify-between items-center mb-6">
+                    <h2 class="text-2xl font-bold">Maamulka Macaamiisha</h2>
+                    <button onclick="openModal('member-modal')"
+                        class="bg-brand-600 hover:bg-brand-700 text-white font-medium py-2 px-4 rounded-lg shadow-sm transition-colors flex items-center">
+                        <i class="fa-solid fa-plus mr-2"></i> Macmiil Cusub
+                    </button>
+                </div>
+
+                <div
+                    class="bg-white dark:bg-dark-800 rounded-xl shadow-sm border border-gray-100 dark:border-dark-700 overflow-hidden">
+                    <div
+                        class="p-4 border-b dark:border-dark-700 flex justify-between items-center bg-gray-50 dark:bg-dark-800/50">
+                        <div class="relative w-64">
+                            <div class="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none">
+                                <i class="fa-solid fa-search text-gray-400"></i>
+                            </div>
+                            <input type="text" id="search-member" onkeyup="searchMembers()"
+                                class="bg-white border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-brand-500 focus:border-brand-500 block w-full pl-10 p-2 dark:bg-dark-700 dark:border-dark-600 dark:placeholder-gray-400 dark:text-white"
+                                placeholder="Raadi macmiil ama ID...">
+                        </div>
+                        <div class="flex space-x-2">
+                            <button onclick="exportTableToExcel('members-table', 'macaamiisha')"
+                                class="bg-green-600 hover:bg-green-700 text-white font-medium py-2 px-4 rounded-lg text-sm shadow-sm"><i
+                                    class="fa-solid fa-file-excel mr-2"></i> Excel</button>
+                            <select
+                                class="bg-white border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-brand-500 focus:border-brand-500 block p-2 dark:bg-dark-700 dark:border-dark-600 dark:text-white">
+                                <option>Dhammaan</option>
+                                <option>Active</option>
+                                <option>Expired</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="overflow-x-auto">
+                        <table id="members-table" class="w-full text-sm text-left text-gray-500 dark:text-gray-400">
+                            <thead
+                                class="text-xs text-gray-700 uppercase bg-gray-50 dark:bg-dark-700 dark:text-gray-400">
+                                <tr>
+                                    <th scope="col" class="px-6 py-3">Magaca</th>
+                                    <th scope="col" class="px-6 py-3">ID</th>
+                                    <th scope="col" class="px-6 py-3">Telefoonka</th>
+                                    <th scope="col" class="px-6 py-3">Nooca</th>
+                                    <th scope="col" class="px-6 py-3">Faahfaahin</th>
+                                    <th scope="col" class="px-6 py-3">Xaaladda</th>
+                                    <th scope="col" class="px-6 py-3">Action</th>
+                                </tr>
+                            </thead>
+                            <tbody id="members-table-body">
+                                <!-- Populated by JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Billing Page -->
+            <div id="page-billing" class="page-section hidden">
+                <div class="flex justify-between items-center mb-6">
+                    <h2 class="text-2xl font-bold">Maaliyadda & Lacagaha</h2>
+                    <div class="flex items-center space-x-3">
+                        <div class="relative">
+                            <div
+                                class="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none text-gray-500">
+                                <i class="fa-solid fa-search"></i></div>
+                            <input type="text" id="search-billing" onkeyup="searchBilling()"
+                                class="bg-white border border-gray-300 text-gray-900 text-sm rounded-lg block w-full pl-10 p-2 dark:bg-dark-700 dark:border-dark-600 dark:text-white"
+                                placeholder="Raadi qaansheeg...">
+                        </div>
+                        <button onclick="exportTableToExcel('invoices-table', 'maaliyada')"
+                            class="bg-green-600 hover:bg-green-700 text-white font-medium py-2 px-4 rounded-lg shadow-sm"><i
+                                class="fa-solid fa-file-excel mr-2"></i> Excel</button>
+                        <button onclick="openModal('invoice-modal')"
+                            class="bg-brand-600 hover:bg-brand-700 text-white font-medium py-2 px-4 rounded-lg shadow-sm transition-colors flex items-center">
+                            <i class="fa-solid fa-file-invoice mr-2"></i> Qaansheeg (Invoice)
+                        </button>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-6">
+                    <div
+                        class="bg-white dark:bg-dark-800 rounded-xl p-6 border border-gray-100 dark:border-dark-700 shadow-sm flex items-center">
+                        <div
+                            class="h-12 w-12 rounded-lg bg-green-100 dark:bg-green-900/30 flex items-center justify-center text-green-600 dark:text-green-400 mr-4">
+                            <i class="fa-solid fa-money-bill-trend-up text-xl"></i>
+                        </div>
+                        <div>
+                            <p class="text-sm text-gray-500 dark:text-gray-400">Wadarta La Bixiyay</p>
+                            <h4 id="billing-paid" class="text-2xl font-bold">$0</h4>
+                        </div>
+                    </div>
+                    <div
+                        class="bg-white dark:bg-dark-800 rounded-xl p-6 border border-gray-100 dark:border-dark-700 shadow-sm flex items-center">
+                        <div
+                            class="h-12 w-12 rounded-lg bg-red-100 dark:bg-red-900/30 flex items-center justify-center text-red-600 dark:text-red-400 mr-4">
+                            <i class="fa-solid fa-clock text-xl"></i>
+                        </div>
+                        <div>
+                            <p class="text-sm text-gray-500 dark:text-gray-400">Lacagaha Dhiman</p>
+                            <h4 id="billing-unpaid" class="text-2xl font-bold">$0</h4>
+                        </div>
+                    </div>
+                    <div
+                        class="bg-white dark:bg-dark-800 rounded-xl p-6 border border-gray-100 dark:border-dark-700 shadow-sm flex items-center">
+                        <div
+                            class="h-12 w-12 rounded-lg bg-blue-100 dark:bg-blue-900/30 flex items-center justify-center text-blue-600 dark:text-blue-400 mr-4">
+                            <i class="fa-solid fa-mobile-screen-button text-xl"></i>
+                        </div>
+                        <div>
+                            <p class="text-sm text-gray-500 dark:text-gray-400">Diiwaan</p>
+                            <h4 id="billing-trans" class="text-2xl font-bold">0 Trans</h4>
+                        </div>
+                    </div>
+                </div>
+
+                <div
+                    class="bg-white dark:bg-dark-800 rounded-xl shadow-sm border border-gray-100 dark:border-dark-700 overflow-hidden">
+                    <div class="p-4 border-b dark:border-dark-700 bg-gray-50 dark:bg-dark-800/50">
+                        <h3 class="font-bold text-lg">Invoices-kii U Dambeeyay</h3>
+                    </div>
+                    <div class="overflow-x-auto">
+                        <table id="invoices-table" class="w-full text-sm text-left text-gray-500 dark:text-gray-400">
+                            <thead
+                                class="text-xs text-gray-700 uppercase bg-gray-50 dark:bg-dark-700 dark:text-gray-400">
+                                <tr>
+                                    <th class="px-6 py-3">ID</th>
+                                    <th class="px-6 py-3">Macmiilka</th>
+                                    <th class="px-6 py-3">Lacagta</th>
+                                    <th class="px-6 py-3">La Bixiyay</th>
+                                    <th class="px-6 py-3">Hadhiga</th>
+                                    <th class="px-6 py-3">Bisha</th>
+                                    <th class="px-6 py-3">Xaaladda</th>
+                                    <th class="px-6 py-3">Action</th>
+                                </tr>
+                            </thead>
+                            <tbody id="invoices-table-body">
+                                <!-- Populated by JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Reports Page -->
+            <div id="page-reports" class="page-section hidden">
+                <div class="flex justify-between items-center mb-6">
+                    <h2 class="text-2xl font-bold">Warbixinnada (Reports)</h2>
+                    <div class="flex items-center space-x-3">
+                        <div class="relative">
+                            <div
+                                class="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none text-gray-500">
+                                <i class="fa-solid fa-search"></i></div>
+                            <input type="text" id="search-reports" onkeyup="searchReports()"
+                                class="bg-white border border-gray-300 text-gray-900 text-sm rounded-lg block w-full pl-10 p-2 dark:bg-dark-800 dark:border-dark-700 dark:text-white"
+                                placeholder="Raadi warbixin...">
+                        </div>
+                        <button onclick="exportTableToExcel('reports-table', 'warbixin')"
+                            class="bg-green-600 hover:bg-green-700 text-white font-medium py-2 px-4 rounded-lg shadow-sm"><i
+                                class="fa-solid fa-file-excel mr-2"></i> Excel</button>
+                        <button onclick="window.print()"
+                            class="bg-gray-800 hover:bg-gray-900 text-white font-medium py-2 px-4 rounded-lg shadow-sm transition-colors flex items-center dark:bg-dark-700 dark:hover:bg-dark-600">
+                            <i class="fa-solid fa-print mr-2"></i> Daabac
+                        </button>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-6">
+                    <div
+                        class="bg-white dark:bg-dark-800 rounded-xl p-6 border border-gray-100 dark:border-dark-700 shadow-sm">
+                        <p class="text-sm text-gray-500 dark:text-gray-400 font-medium">Dakhliga Sanadkan</p>
+                        <h3 id="report-yearly-rev" class="text-3xl font-bold mt-1 text-brand-600 dark:text-brand-400">$0
+                        </h3>
+                    </div>
+                    <div
+                        class="bg-white dark:bg-dark-800 rounded-xl p-6 border border-gray-100 dark:border-dark-700 shadow-sm">
+                        <p class="text-sm text-gray-500 dark:text-gray-400 font-medium">Iibka Dukaanka (Sanadkan)</p>
+                        <h3 id="report-pos-rev" class="text-3xl font-bold mt-1 text-blue-600 dark:text-blue-400">$0</h3>
+                    </div>
+                    <div
+                        class="bg-white dark:bg-dark-800 rounded-xl p-6 border border-gray-100 dark:border-dark-700 shadow-sm">
+                        <p class="text-sm text-gray-500 dark:text-gray-400 font-medium">Guud ahaan Macaamiisha</p>
+                        <h3 id="report-total-members" class="text-3xl font-bold mt-1 text-gray-800 dark:text-white">0
+                        </h3>
+                    </div>
+                    <div
+                        class="bg-white dark:bg-dark-800 rounded-xl p-6 border border-gray-100 dark:border-dark-700 shadow-sm">
+                        <p class="text-sm text-gray-500 dark:text-gray-400 font-medium">Lacagaha Dhiman (Arrears)</p>
+                        <h3 id="report-total-arrears" class="text-3xl font-bold mt-1 text-red-500">$0</h3>
+                    </div>
+                </div>
+
+                <div
+                    class="bg-white dark:bg-dark-800 rounded-xl shadow-sm border border-gray-100 dark:border-dark-700 overflow-hidden">
+                    <div class="p-4 border-b dark:border-dark-700 bg-gray-50 dark:bg-dark-800/50">
+                        <h3 class="font-bold text-lg">Warbixinta Bilaha (Monthly Breakdown)</h3>
+                    </div>
+                    <div class="overflow-x-auto">
+                        <table id="reports-table" class="w-full text-sm text-left text-gray-500 dark:text-gray-400">
+                            <thead
+                                class="text-xs text-gray-700 uppercase bg-gray-50 dark:bg-dark-700 dark:text-gray-400">
+                                <tr>
+                                    <th class="px-6 py-3">Bisha</th>
+                                    <th class="px-6 py-3">Dakhliga Gym-ka</th>
+                                    <th class="px-6 py-3">Iibka Dukaanka</th>
+                                    <th class="px-6 py-3">Wadarta La Helay</th>
+                                    <th class="px-6 py-3">Deynta Dhiman</th>
+                                </tr>
+                            </thead>
+                            <tbody id="reports-table-body">
+                                <!-- Populated by JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Staff Page -->
+            <div id="page-staff" class="page-section hidden">
+                <div class="flex justify-between items-center mb-6">
+                    <h2 class="text-2xl font-bold">Shaqaalaha & Tababarayaal</h2>
+                    <button onclick="openModal('staff-modal')"
+                        class="bg-brand-600 hover:bg-brand-700 text-white font-medium py-2 px-4 rounded-lg shadow-sm transition-colors flex items-center">
+                        <i class="fa-solid fa-user-plus mr-2"></i> Ku Dar
+                    </button>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="staff-cards-container">
+                    <!-- Populated by JS -->
+                </div>
+            </div>
+
+            <!-- Inventory Page -->
+            <div id="page-inventory" class="page-section hidden">
+                <div class="flex justify-between items-center mb-6">
+                    <h2 class="text-2xl font-bold">Dukaanka (Inventory & POS)</h2>
+                    <button onclick="openModal('product-modal')"
+                        class="bg-brand-600 hover:bg-brand-700 text-white font-medium py-2 px-4 rounded-lg shadow-sm transition-colors flex items-center">
+                        <i class="fa-solid fa-box-open mr-2"></i> Alaab Cusub
+                    </button>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                    <!-- Products Grid -->
+                    <div class="lg:col-span-2">
+                        <div
+                            class="bg-white dark:bg-dark-800 rounded-xl shadow-sm border border-gray-100 dark:border-dark-700 p-4 mb-6 flex justify-between items-center">
+                            <div class="relative w-64">
+                                <div class="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none">
+                                    <i class="fa-solid fa-search text-gray-400"></i>
+                                </div>
+                                <input type="text"
+                                    class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-brand-500 focus:border-brand-500 block w-full pl-10 p-2 dark:bg-dark-700 dark:border-dark-600 dark:placeholder-gray-400 dark:text-white"
+                                    placeholder="Raadi alaabta...">
+                            </div>
+                            <div class="flex space-x-2">
+                                <button
+                                    class="px-4 py-2 text-sm font-medium text-brand-600 bg-brand-50 rounded-lg dark:bg-dark-700 dark:text-brand-400">Dhammaan</button>
+                                <button
+                                    class="px-4 py-2 text-sm font-medium text-gray-600 hover:bg-gray-100 rounded-lg dark:text-gray-300 dark:hover:bg-dark-700">Supplements</button>
+                                <button
+                                    class="px-4 py-2 text-sm font-medium text-gray-600 hover:bg-gray-100 rounded-lg dark:text-gray-300 dark:hover:bg-dark-700">Cabitaan</button>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-2 md:grid-cols-3 gap-4" id="products-container">
+                            <!-- Populated by JS -->
+                        </div>
+                    </div>
+
+                    <!-- POS Cart -->
+                    <div
+                        class="bg-white dark:bg-dark-800 rounded-xl shadow-sm border border-gray-100 dark:border-dark-700 flex flex-col h-[calc(100vh-12rem)] sticky top-6">
+                        <div class="p-4 border-b dark:border-dark-700">
+                            <h3 class="font-bold text-lg">Gaadhiga Iibka (Cart)</h3>
+                        </div>
+
+                        <div class="flex-1 overflow-y-auto p-4 space-y-3" id="cart-container">
+                            <!-- Populated by JS -->
+                            <div class="text-center text-gray-500 dark:text-gray-400 mt-10">
+                                <i class="fa-solid fa-cart-shopping text-4xl mb-3 opacity-50"></i>
+                                <p>Gaadhigu waa madhan yahay</p>
+                            </div>
+                        </div>
+
+                        <div class="p-4 border-t dark:border-dark-700 bg-gray-50 dark:bg-dark-800/50 rounded-b-xl">
+                            <div class="flex justify-between mb-2 text-sm">
+                                <span class="text-gray-600 dark:text-gray-400">Wadarta (Subtotal)</span>
+                                <span class="font-medium text-gray-900 dark:text-white" id="cart-subtotal">$0.00</span>
+                            </div>
+                            <div class="flex justify-between mb-4 text-lg font-bold">
+                                <span class="text-gray-900 dark:text-white">Isku-dar (Total)</span>
+                                <span class="text-brand-600 dark:text-brand-400" id="cart-total">$0.00</span>
+                            </div>
+                            <button onclick="checkoutCart()"
+                                class="w-full bg-brand-600 hover:bg-brand-700 text-white font-medium py-3 px-4 rounded-lg shadow-sm transition-colors flex justify-center items-center">
+                                <i class="fa-solid fa-check-circle mr-2"></i> Bixi Lacagta
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Users Management Page -->
+            <div id="page-users" class="page-section hidden">
+                <div class="flex justify-between items-center mb-6">
+                    <h2 class="text-2xl font-bold">User Management (Roles)</h2>
+                    <button onclick="openModal('user-mgmt-modal')"
+                        class="bg-brand-600 hover:bg-brand-700 text-white font-medium py-2 px-4 rounded-lg shadow-sm transition-colors flex items-center">
+                        <i class="fa-solid fa-user-plus mr-2"></i> User Cusub
+                    </button>
+                </div>
+
+                <div
+                    class="bg-white dark:bg-dark-800 rounded-xl shadow-sm border border-gray-100 dark:border-dark-700 overflow-hidden">
+                    <div class="overflow-x-auto">
+                        <table id="users-table" class="w-full text-sm text-left text-gray-500 dark:text-gray-400">
+                            <thead
+                                class="text-xs text-gray-700 uppercase bg-gray-50 dark:bg-dark-700 dark:text-gray-400">
+                                <tr>
+                                    <th class="px-6 py-3">User-ka</th>
+                                    <th class="px-6 py-3">Email</th>
+                                    <th class="px-6 py-3">Role</th>
+                                    <th class="px-6 py-3">Action</th>
+                                </tr>
+                            </thead>
+                            <tbody id="users-table-body">
+                                <!-- Populated by JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+</div>
+
+<!-- Modals -->
+<!-- Add Member Modal -->
+<div id="member-modal"
+    class="fixed inset-0 z-50 hidden bg-gray-900 bg-opacity-50 dark:bg-opacity-80 flex items-center justify-center p-4">
+    <div
+        class="bg-white dark:bg-dark-800 rounded-xl shadow-xl w-full max-w-lg overflow-hidden transform transition-all">
+        <div class="flex justify-between items-center px-6 py-4 border-b dark:border-dark-700">
+            <h3 class="text-lg font-bold text-gray-900 dark:text-white">Diwaangeli Macmiil Cusub</h3>
+            <button onclick="closeModal('member-modal')"
+                class="text-gray-400 hover:text-gray-500 dark:hover:text-gray-300">
+                <i class="fa-solid fa-xmark text-xl"></i>
+            </button>
+        </div>
+        <div class="p-6">
+            <form id="add-member-form">
+                <div class="grid grid-cols-2 gap-4 mb-4">
+                    <div class="col-span-2">
+                        <label class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">Magaca oo
+                            buuxa</label>
+                        <input type="text" id="m-name"
+                            class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-brand-500 focus:border-brand-500 block w-full p-2.5 dark:bg-dark-700 dark:border-dark-600 dark:text-white"
+                            required>
+                    </div>
+                    <div>
+                        <label class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">Taleefanka</label>
+                        <input type="tel" id="m-phone"
+                            class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-brand-500 focus:border-brand-500 block w-full p-2.5 dark:bg-dark-700 dark:border-dark-600 dark:text-white"
+                            placeholder="Tusaale: 61XXXXXXX" required>
+                    </div>
+                    <div class="col-span-2">
+                        <label class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">Magaca Qorshaha
+                            (Tusaale: Jimicsi, VIP)</label>
+                        <input type="text" id="m-type"
+                            class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-brand-500 focus:border-brand-500 block w-full p-2.5 dark:bg-dark-700 dark:border-dark-600 dark:text-white"
+                            required>
+                    </div>
+                    <div>
+                        <label class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">Mudada Maalmaha
+                            (Tusaale: 30)</label>
+                        <input type="number" id="m-duration"
+                            class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-brand-500 focus:border-brand-500 block w-full p-2.5 dark:bg-dark-700 dark:border-dark-600 dark:text-white"
+                            required>
+                    </div>
+                    <div>
+                        <label class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">Qiimaha Laga Rabo
+                            ($)</label>
+                        <input type="number" id="m-price"
+                            class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-brand-500 focus:border-brand-500 block w-full p-2.5 dark:bg-dark-700 dark:border-dark-600 dark:text-white"
+                            required>
+                    </div>
+                    <div>
+                        <label class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">Lacagta Uu Bixiyay
+                            Hadda ($)</label>
+                        <input type="number" id="m-paid"
+                            class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-brand-500 focus:border-brand-500 block w-full p-2.5 dark:bg-dark-700 dark:border-dark-600 dark:text-white"
+                            required>
+                    </div>
+                    <div>
+                        <label class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">Jinsiga
+                            (Gender)</label>
+                        <select id="m-gender"
+                            class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-brand-500 focus:border-brand-500 block w-full p-2.5 dark:bg-dark-700 dark:border-dark-600 dark:text-white"
+                            required>
+                            <option value="Rag">Rag (Male)</option>
+                            <option value="Dumar">Dumar (Female)</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">Xilliga
+                            (Shift)</label>
+                        <select id="m-shift"
+                            class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-brand-500 focus:border-brand-500 block w-full p-2.5 dark:bg-dark-700 dark:border-dark-600 dark:text-white"
+                            required>
+                            <option value="Subax">Subax (Morning)</option>
+                            <option value="Duhur">Duhur (Noon)</option>
+                            <option value="Galab">Galab (Afternoon)</option>
+                            <option value="Habeen">Habeen (Night)</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">Miisaanka
+                            (KG)</label>
+                        <input type="number" id="m-weight"
+                            class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-brand-500 focus:border-brand-500 block w-full p-2.5 dark:bg-dark-700 dark:border-dark-600 dark:text-white">
+                    </div>
+                    <div>
+                        <label class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">Xaalad Caafimaad
+                            (Optional)</label>
+                        <input type="text" id="m-health"
+                            class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-brand-500 focus:border-brand-500 block w-full p-2.5 dark:bg-dark-700 dark:border-dark-600 dark:text-white">
+                    </div>
+                </div>
+                <div class="flex justify-end pt-4 border-t dark:border-dark-700 mt-6">
+                    <button type="button" onclick="closeModal('member-modal')"
+                        class="text-gray-500 bg-white hover:bg-gray-100 focus:ring-4 focus:outline-none focus:ring-gray-200 rounded-lg border border-gray-200 text-sm font-medium px-5 py-2.5 hover:text-gray-900 focus:z-10 dark:bg-dark-800 dark:text-gray-300 dark:border-dark-600 dark:hover:text-white dark:hover:bg-dark-700 mr-2">Jooji</button>
+                    <button type="submit"
+                        class="text-white bg-brand-600 hover:bg-brand-700 focus:ring-4 focus:outline-none focus:ring-brand-300 font-medium rounded-lg text-sm px-5 py-2.5 text-center dark:focus:ring-brand-800">Diiwaangeli</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- Staff Modal -->
+<div id="staff-modal"
+    class="fixed inset-0 z-50 hidden bg-gray-900 bg-opacity-50 dark:bg-opacity-80 flex items-center justify-center p-4">
+    <div
+        class="bg-white dark:bg-dark-800 rounded-xl shadow-xl w-full max-w-md overflow-hidden transform transition-all">
+        <div class="flex justify-between items-center px-6 py-4 border-b dark:border-dark-700">
+            <h3 class="text-lg font-bold text-gray-900 dark:text-white">Shaqaale Cusub</h3>
+            <button onclick="closeModal('staff-modal')" class="text-gray-400 hover:text-gray-500"><i
+                    class="fa-solid fa-xmark text-xl"></i></button>
+        </div>
+        <div class="p-6">
+            <form id="add-staff-form">
+                <div class="space-y-4 mb-4">
+                    <div><label class="block mb-2 text-sm font-medium">Magaca</label><input type="text" id="s-name"
+                            class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg block w-full p-2.5 dark:bg-dark-700 dark:border-dark-600 dark:text-white"
+                            required></div>
+                    <div><label class="block mb-2 text-sm font-medium">Shaqada (Role)</label><input type="text"
+                            id="s-role"
+                            class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg block w-full p-2.5 dark:bg-dark-700 dark:border-dark-600 dark:text-white"
+                            placeholder="Fitness Coach" required></div>
+                    <div><label class="block mb-2 text-sm font-medium">Telefoonka</label><input type="text" id="s-phone"
+                            class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg block w-full p-2.5 dark:bg-dark-700 dark:border-dark-600 dark:text-white"
+                            required></div>
+                </div>
+                <div class="flex justify-end pt-4 border-t dark:border-dark-700"><button type="button"
+                        onclick="closeModal('staff-modal')"
+                        class="mr-2 px-5 py-2.5 border rounded-lg">Jooji</button><button type="submit"
+                        class="text-white bg-brand-600 px-5 py-2.5 rounded-lg">Kaydi</button></div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- Product Modal -->
+<div id="product-modal"
+    class="fixed inset-0 z-50 hidden bg-gray-900 bg-opacity-50 dark:bg-opacity-80 flex items-center justify-center p-4">
+    <div
+        class="bg-white dark:bg-dark-800 rounded-xl shadow-xl w-full max-w-md overflow-hidden transform transition-all">
+        <div class="flex justify-between items-center px-6 py-4 border-b dark:border-dark-700">
+            <h3 class="text-lg font-bold text-gray-900 dark:text-white">Alaab Cusub</h3>
+            <button onclick="closeModal('product-modal')" class="text-gray-400 hover:text-gray-500"><i
+                    class="fa-solid fa-xmark text-xl"></i></button>
+        </div>
+        <div class="p-6">
+            <form id="add-product-form">
+                <div class="space-y-4 mb-4">
+                    <div><label class="block mb-2 text-sm font-medium">Magaca Alaabta</label><input type="text"
+                            id="p-name"
+                            class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg block w-full p-2.5 dark:bg-dark-700 dark:border-dark-600 dark:text-white"
+                            required></div>
+                    <div class="grid grid-cols-2 gap-4">
+                        <div><label class="block mb-2 text-sm font-medium">Qiimaha ($)</label><input type="number"
+                                step="0.5" id="p-price"
+                                class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg block w-full p-2.5 dark:bg-dark-700 dark:border-dark-600 dark:text-white"
+                                required></div>
+                        <div><label class="block mb-2 text-sm font-medium">Tirada (Stock)</label><input type="number"
+                                id="p-stock"
+                                class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg block w-full p-2.5 dark:bg-dark-700 dark:border-dark-600 dark:text-white"
+                                required></div>
+                    </div>
+                    <div>
+                        <label class="block mb-2 text-sm font-medium">Nooca</label>
+                        <select id="p-category"
+                            class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg block w-full p-2.5 dark:bg-dark-700 dark:border-dark-600 dark:text-white">
+                            <option value="Supplements">Supplements</option>
+                            <option value="Cabitaan">Cabitaan</option>
+                            <option value="Gear">Gear</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="flex justify-end pt-4 border-t dark:border-dark-700"><button type="button"
+                        onclick="closeModal('product-modal')"
+                        class="mr-2 px-5 py-2.5 border rounded-lg">Jooji</button><button type="submit"
+                        class="text-white bg-brand-600 px-5 py-2.5 rounded-lg">Kaydi</button></div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- Invoice Modal -->
+<div id="invoice-modal"
+    class="fixed inset-0 z-50 hidden bg-gray-900 bg-opacity-50 dark:bg-opacity-80 flex items-center justify-center p-4">
+    <div
+        class="bg-white dark:bg-dark-800 rounded-xl shadow-xl w-full max-w-md overflow-hidden transform transition-all">
+        <div class="flex justify-between items-center px-6 py-4 border-b dark:border-dark-700">
+            <h3 class="text-lg font-bold text-gray-900 dark:text-white">Qaansheeg Cusub</h3>
+            <button onclick="closeModal('invoice-modal')" class="text-gray-400 hover:text-gray-500"><i
+                    class="fa-solid fa-xmark text-xl"></i></button>
+        </div>
+        <div class="p-6">
+            <form id="add-invoice-form">
+                <div class="space-y-4 mb-4">
+                    <div>
+                        <label class="block mb-2 text-sm font-medium">Macmiilka</label>
+                        <select id="i-member"
+                            class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg block w-full p-2.5 dark:bg-dark-700 dark:border-dark-600 dark:text-white"
+                            required>
+                            <!-- Populated by JS -->
+                        </select>
+                    </div>
+                    <div class="grid grid-cols-2 gap-4">
+                        <div><label class="block mb-2 text-sm font-medium">Wadarta la rabo ($)</label><input
+                                type="number" id="i-amount"
+                                class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg block w-full p-2.5 dark:bg-dark-700 dark:border-dark-600 dark:text-white"
+                                required></div>
+                        <div><label class="block mb-2 text-sm font-medium">Lacagta uu bixiyay ($)</label><input
+                                type="number" id="i-paid"
+                                class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg block w-full p-2.5 dark:bg-dark-700 dark:border-dark-600 dark:text-white"
+                                required></div>
+                    </div>
+                    <div class="grid grid-cols-2 gap-4">
+                        <div>
+                            <label class="block mb-2 text-sm font-medium">Bisha Lacagta Bixinteeda</label>
+                            <input type="month" id="i-month"
+                                class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg block w-full p-2.5 dark:bg-dark-700 dark:border-dark-600 dark:text-white"
+                                required>
+                        </div>
+                        <div>
+                            <label class="block mb-2 text-sm font-medium">Xaaladda</label>
+                            <select id="i-status"
+                                class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg block w-full p-2.5 dark:bg-dark-700 dark:border-dark-600 dark:text-white">
+                                <option value="Paid">Bixiyay (Paid)</option>
+                                <option value="Unpaid">Dhiman (Unpaid)</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+                <div class="flex justify-end pt-4 border-t dark:border-dark-700"><button type="button"
+                        onclick="closeModal('invoice-modal')"
+                        class="mr-2 px-5 py-2.5 border rounded-lg">Jooji</button><button type="submit"
+                        class="text-white bg-brand-600 px-5 py-2.5 rounded-lg">Kaydi</button></div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- User Management Modal -->
+<div id="user-mgmt-modal"
+    class="fixed inset-0 z-50 hidden bg-gray-900 bg-opacity-50 dark:bg-opacity-80 flex items-center justify-center p-4">
+    <div
+        class="bg-white dark:bg-dark-800 rounded-xl shadow-xl w-full max-w-md overflow-hidden transform transition-all">
+        <div class="flex justify-between items-center px-6 py-4 border-b dark:border-dark-700">
+            <h3 class="text-lg font-bold text-gray-900 dark:text-white">Ku dar User Cusub</h3>
+            <button onclick="closeModal('user-mgmt-modal')" class="text-gray-400 hover:text-gray-500"><i
+                    class="fa-solid fa-xmark text-xl"></i></button>
+        </div>
+        <div class="p-6">
+            <form id="add-user-form">
+                <div class="space-y-4 mb-4">
+                    <div><label class="block mb-2 text-sm font-medium">Magaca</label><input type="text" id="u-name"
+                            class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg block w-full p-2.5 dark:bg-dark-700 dark:border-dark-600 dark:text-white"
+                            required></div>
+                    <div><label class="block mb-2 text-sm font-medium">Email</label><input type="email" id="u-email"
+                            class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg block w-full p-2.5 dark:bg-dark-700 dark:border-dark-600 dark:text-white"
+                            required></div>
+                    <div><label class="block mb-2 text-sm font-medium">Password</label><input type="password"
+                            id="u-password"
+                            class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg block w-full p-2.5 dark:bg-dark-700 dark:border-dark-600 dark:text-white"
+                            required></div>
+                    <div>
+                        <label class="block mb-2 text-sm font-medium">Role</label>
+                        <select id="u-role"
+                            class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg block w-full p-2.5 dark:bg-dark-700 dark:border-dark-600 dark:text-white">
+                            <option value="Admin">Admin</option>
+                            <option value="Staff">Staff</option>
+                            <option value="Trainer">Trainer</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="flex justify-end pt-4 border-t dark:border-dark-700"><button type="button"
+                        onclick="closeModal('user-mgmt-modal')"
+                        class="mr-2 px-5 py-2.5 border rounded-lg">Jooji</button><button type="submit"
+                        class="text-white bg-brand-600 px-5 py-2.5 rounded-lg">Kaydi</button></div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- Edit Member Modal -->
+<div id="edit-member-modal"
+    class="fixed inset-0 z-50 hidden bg-gray-900 bg-opacity-50 dark:bg-opacity-80 flex items-center justify-center p-4">
+    <div
+        class="bg-white dark:bg-dark-800 rounded-xl shadow-xl w-full max-w-lg overflow-hidden transform transition-all">
+        <div class="flex justify-between items-center px-6 py-4 border-b dark:border-dark-700">
+            <h3 class="text-lg font-bold text-gray-900 dark:text-white">Beddel Xogta Macmiilka</h3>
+            <button onclick="closeModal('edit-member-modal')"
+                class="text-gray-400 hover:text-gray-500 dark:hover:text-gray-300">
+                <i class="fa-solid fa-xmark text-xl"></i>
+            </button>
+        </div>
+        <div class="p-6">
+            <form id="edit-member-form">
+                <input type="hidden" id="e-id">
+                <div class="grid grid-cols-2 gap-4 mb-4">
+                    <div class="col-span-2">
+                        <label class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">Magaca oo
+                            buuxa</label>
+                        <input type="text" id="e-name"
+                            class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg block w-full p-2.5 dark:bg-dark-700 dark:border-dark-600 dark:text-white"
+                            required>
+                    </div>
+                    <div>
+                        <label class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">Taleefanka</label>
+                        <input type="tel" id="e-phone"
+                            class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg block w-full p-2.5 dark:bg-dark-700 dark:border-dark-600 dark:text-white"
+                            required>
+                    </div>
+                    <div class="col-span-2">
+                        <label class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">Magaca
+                            Qorshaha</label>
+                        <input type="text" id="e-type"
+                            class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg block w-full p-2.5 dark:bg-dark-700 dark:border-dark-600 dark:text-white"
+                            required>
+                    </div>
+                    <div>
+                        <label class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">Mudada
+                            (Maalmaha)</label>
+                        <input type="number" id="e-duration"
+                            class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg block w-full p-2.5 dark:bg-dark-700 dark:border-dark-600 dark:text-white"
+                            required>
+                    </div>
+                    <div>
+                        <label class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">Xaaladda</label>
+                        <select id="e-status"
+                            class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg block w-full p-2.5 dark:bg-dark-700 dark:border-dark-600 dark:text-white">
+                            <option value="Active">Firfircoon (Active)</option>
+                            <option value="Expired">Dhacay (Expired)</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">Jinsiga</label>
+                        <select id="e-gender"
+                            class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg block w-full p-2.5 dark:bg-dark-700 dark:border-dark-600 dark:text-white">
+                            <option value="Rag">Rag</option>
+                            <option value="Dumar">Dumar</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">Xilliga
+                            (Shift)</label>
+                        <select id="e-shift"
+                            class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg block w-full p-2.5 dark:bg-dark-700 dark:border-dark-600 dark:text-white">
+                            <option value="Subax">Subax</option>
+                            <option value="Duhur">Duhur</option>
+                            <option value="Galab">Galab</option>
+                            <option value="Habeen">Habeen</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="flex justify-end pt-4 border-t dark:border-dark-700 mt-6">
+                    <button type="button" onclick="closeModal('edit-member-modal')"
+                        class="text-gray-500 bg-white border border-gray-200 rounded-lg text-sm font-medium px-5 py-2.5 dark:bg-dark-800 dark:border-dark-600 mr-2">Jooji</button>
+                    <button type="submit"
+                        class="text-white bg-brand-600 hover:bg-brand-700 font-medium rounded-lg text-sm px-5 py-2.5">Cusboonaysii</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- Monthly Report Detail Modal -->
+<div id="report-detail-modal"
+    class="fixed inset-0 z-50 hidden bg-gray-900 bg-opacity-50 dark:bg-opacity-80 flex items-center justify-center p-4">
+    <div
+        class="bg-white dark:bg-dark-800 rounded-xl shadow-xl w-full max-w-4xl overflow-hidden transform transition-all max-h-[90vh] flex flex-col">
+        <div class="flex justify-between items-center px-6 py-4 border-b dark:border-dark-700">
+            <h3 id="report-detail-title" class="text-lg font-bold text-gray-900 dark:text-white">Faahfaahinta Bisha</h3>
+            <button onclick="closeModal('report-detail-modal')" class="text-gray-400 hover:text-gray-500"><i
+                    class="fa-solid fa-xmark text-xl"></i></button>
+        </div>
+        <div class="p-6 overflow-y-auto">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                <div
+                    class="bg-green-50 dark:bg-green-900/20 p-4 rounded-xl border border-green-100 dark:border-green-800">
+                    <h4 class="text-green-800 dark:text-green-300 font-bold mb-2 flex items-center"><i
+                            class="fa-solid fa-circle-check mr-2"></i> Kuwa Bixiyay</h4>
+                    <div id="report-detail-paid" class="space-y-2 text-sm"></div>
+                </div>
+                <div class="bg-red-50 dark:bg-red-900/20 p-4 rounded-xl border border-red-100 dark:border-red-800">
+                    <h4 class="text-red-800 dark:text-red-300 font-bold mb-2 flex items-center"><i
+                            class="fa-solid fa-circle-exclamation mr-2"></i> Kuwa Lagu Leeyahay (Deyn)</h4>
+                    <div id="report-detail-unpaid" class="space-y-2 text-sm"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Statement Modal -->
+<div id="statement-modal" tabindex="-1" aria-hidden="true"
+    class="hidden fixed inset-0 z-50 flex items-center justify-center bg-gray-900 bg-opacity-50 dark:bg-opacity-80 transition-opacity">
+    <div class="relative p-4 w-full max-w-2xl transform scale-95 opacity-0 transition-all duration-300">
+        <div class="relative bg-white rounded-xl shadow dark:bg-dark-800">
+            <div class="flex justify-between items-start p-4 rounded-t border-b dark:border-dark-700">
+                <h3 id="st-member-name" class="text-xl font-semibold text-gray-900 dark:text-white">
+                    Dhaqdhaqaaqa Macmiilka
+                </h3>
+                <button type="button" onclick="closeModal('statement-modal')"
+                    class="text-gray-400 bg-transparent hover:bg-gray-200 hover:text-gray-900 rounded-lg text-sm p-1.5 ml-auto inline-flex items-center dark:hover:bg-dark-700 dark:hover:text-white">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+            <div class="p-6 space-y-6">
+                <div class="overflow-x-auto">
+                    <table id="statement-table" class="w-full text-sm text-left text-gray-500 dark:text-gray-400">
+                        <thead class="text-xs text-gray-700 uppercase bg-gray-50 dark:bg-dark-700 dark:text-gray-400">
+                            <tr>
+                                <th class="px-6 py-3">Taariikhda</th>
+                                <th class="px-6 py-3">Bisha</th>
+                                <th class="px-6 py-3">Wadarta</th>
+                                <th class="px-6 py-3">La Bixiyay</th>
+                                <th class="px-6 py-3">Hadhiga</th>
+                            </tr>
+                        </thead>
+                        <tbody id="statement-tbody"></tbody>
+                    </table>
+                </div>
+            </div>
+            <div class="flex justify-end p-4 border-t dark:border-dark-700">
+                <button onclick="exportTableToExcel('statement-table', 'statement')"
+                    class="bg-green-600 hover:bg-green-700 text-white font-medium py-2 px-4 rounded-lg mr-2"><i
+                        class="fa-solid fa-file-excel mr-2"></i> Excel</button>
+                <button type="button" onclick="closeModal('statement-modal')"
+                    class="text-gray-500 bg-white hover:bg-gray-100 rounded-lg border border-gray-200 text-sm font-medium px-5 py-2.5">Xir</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Firebase SDK (v8 Compat for Local Files) -->
+<script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+<script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-firestore.js"></script>
+<script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-auth.js"></script>
+
+<!-- App Logic -->
+<script src="app.js"></script>
+</body>
+
+</html>
